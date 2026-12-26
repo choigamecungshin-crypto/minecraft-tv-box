@@ -1,0 +1,5 @@
+# Large/binary game and mod artifacts; keep local to the Codespace
+/jar/
+/extracted/
+/decompiled/
+/logs/
