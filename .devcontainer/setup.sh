@@ -55,7 +55,7 @@ for name, project in projects.items():
     if not candidates:
         print(f"SKIP {name}: no Fabric release explicitly listing Minecraft 26.4.1")
         continue
-    candidates.sort(key=lambda v: (v.get("version_type") != "release", v.get("date_published", "")), reverse=False)
+    candidates.sort(key=lambda v: (v.get("version_type") == "release", v.get("date_published", "")), reverse=True)
     chosen = candidates[0]
     files = chosen.get("files", [])
     file = next((f for f in files if f.get("primary")), files[0] if files else None)
