@@ -96,6 +96,13 @@ echo "[4/6] Downloading CFR and Fabric Installer..."
 curl -fL --retry 3 "https://www.benf.org/other/cfr/cfr-0.152.jar" -o tools/cfr.jar
 curl -fL --retry 3 "https://maven.fabricmc.net/net/fabricmc/fabric-installer/2.0.1/fabric-installer-2.0.1.jar" -o jar/fabric-installer-2.0.1.jar
 
+echo "Attempting to install Fabric Loader into .minecraft..."
+if java -jar jar/fabric-installer-2.0.1.jar client -mcversion "$MC_VERSION" -dir .minecraft -noprofile; then
+  echo "Fabric Loader installation completed."
+else
+  echo "WARNING: Fabric Installer could not install Loader for $MC_VERSION; see installer output."
+fi
+
 echo "[5/6] Extracting and decompiling all valid JARs..."
 for file in jar/*.jar; do
   [ -f "$file" ] || continue
